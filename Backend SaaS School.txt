@@ -1,0 +1,42 @@
+Backend SaaS School
+{
+  "name": "school-saas-backend",
+  "version": "1.0.0",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.0.3",
+    "express": "^4.18.2"
+  }
+}
+PORT=8080
+import express from "express";
+import cors from "cors";
+import dotenv from "dotenv";
+
+dotenv.config();
+
+const app = express();
+app.use(cors());
+app.use(express.json());
+
+app.get("/", (req, res) => {
+  res.json({ message: "Backend API is running" });
+});
+
+// Exemple route API
+app.get("/courses", (req, res) => {
+  res.json([
+    { id: 1, title: "Mathématiques", teacher: "Mme. Nguema" },
+    { id: 2, title: "Physique", teacher: "M. Mba" }
+  ]);
+});
+
+const PORT = process.env.PORT || 8080;
+app.listen(PORT, () => {
+  console.log(`Backend running on port ${PORT}`);
+});
